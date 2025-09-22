@@ -5,64 +5,64 @@
   <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
 </head>
 <body>
-    <div class="ejemplo">
-        <h2 class="titulo">4. Modificadores de Eventos</h2>
-        <p>Usando modificadores como <code>.stop</code>, <code>.prevent</code>, <code>.self</code>, etc.:</p>
+     <div class="ejemplo">
+        <h2 class="titulo">6. Teclas Modificadoras del Sistema</h2>
+        <p>Usando <code>.ctrl</code>, <code>.alt</code>, <code>.shift</code>, <code>.meta</code>:</p>
         
-        <div id="example-4" class="demo">
-            <div @click="clickParent" class="event-demo" style="padding: 20px; background: #e3f2fd;">
-                Div padre (clickeable)
-                <button @click.stop="clickChild">Click con .stop</button>
-                <button @click="clickChild">Click sin .stop</button>
+        <div id="example-6" class="demo">
+            <div>
+                <button @click.ctrl="onCtrlClick">Ctrl + Click</button>
+                <button @click.alt="onAltClick">Alt + Click</button>
+                <button @click.shift="onShiftClick">Shift + Click</button>
+                <button @click.meta="onMetaClick">Meta + Click</button>
             </div>
             
-            <form @submit.prevent="onSubmit" style="margin: 10px 0;">
-                <input type="text" v-model="formData" placeholder="Escribe algo...">
-                <button type="submit">Submit (con .prevent)</button>
-            </form>
-            
-            <div class="event-demo" @click.self="clickSelf" style="padding: 20px; background: #f3e5f5;">
-                Div con .self (solo clickea en el área vacía)
-                <button @click="clickButton">Botón interno</button>
+            <div style="margin: 10px 0;">
+                <input @keyup.ctrl.enter="onCtrlEnter" placeholder="Ctrl + Enter...">
+                <input @keyup.alt.space="onAltSpace" placeholder="Alt + Space...">
             </div>
             
-            <button @click.once="clickOnce">Click solo una vez (.once)</button>
+            <div>
+                <label>Solo Ctrl (modificador .exact):</label>
+                <button @click.ctrl.exact="onExactCtrl">Solo Ctrl + Click</button>
+                <button @click.exact="onExactClick">Solo Click (sin modificadores)</button>
+            </div>
             
             <div class="resultado">
-                Eventos: {{ eventLog.slice(-3).join(', ') }}
+                Último modificador: {{ lastModifier }}
             </div>
         </div>
     </div>
   <script>
         new Vue({
-            el: '#example-4',
+            el: '#example-6',
             data: {
-                eventLog: [],
-                formData: '',
-                onceClicked: false
+                lastModifier: ''
             },
             methods: {
-                clickParent: function() {
-                    this.eventLog.push('Click en padre');
+                onCtrlClick: function() {
+                    this.lastModifier = 'Ctrl + Click';
                 },
-                clickChild: function() {
-                    this.eventLog.push('Click en hijo');
+                onAltClick: function() {
+                    this.lastModifier = 'Alt + Click';
                 },
-                onSubmit: function() {
-                    this.eventLog.push('Form enviado: ' + this.formData);
-                    this.formData = '';
+                onShiftClick: function() {
+                    this.lastModifier = 'Shift + Click';
                 },
-                clickSelf: function() {
-                    this.eventLog.push('Click en self');
+                onMetaClick: function() {
+                    this.lastModifier = 'Meta + Click';
                 },
-                clickButton: function() {
-                    this.eventLog.push('Click en botón interno');
+                onCtrlEnter: function() {
+                    this.lastModifier = 'Ctrl + Enter';
                 },
-                clickOnce: function() {
-                    if (!this.onceClicked) {
-                        this.eventLog.push('Click único');
-                        this.onceClicked = true;
-                    }
+                onAltSpace: function() {
+                    this.lastModifier = 'Alt + Space';
+                },
+                onExactCtrl: function() {
+                    this.lastModifier = 'Solo Ctrl + Click';
+                },
+                onExactClick: function() {
+                    this.lastModifier = 'Solo Click (sin modificadores)';
                 }
             }
         });
