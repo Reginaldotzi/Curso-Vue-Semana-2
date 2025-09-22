@@ -4,25 +4,20 @@
   <title>Renderizado de Lista</title>
   <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
 </head>
-<body>
-  <div id="app">
-      <ul id="example-2">
-  <li v-for="(item, index) in items">
-     {{ MensajePadre }} - {{ index }} - {{ item.mensaje }}
-  </li>
-</ul>
-  </div>
+    <div class="ejemplo">
+        <h2 class="titulo">4. v-for con un rango</h2>
+        <p>Usando <code>v-for="n in 10"</code> para repetir elementos:</p>
+        
+        <div id="example-range" class="demo">
+            <div>
+                <span v-for="n in 10" :key="n">{{ n }}</span>
+            </div>
+        </div>
+    </div>
   <script>
-      new Vue({
-  el: '#example-2',
-  data: {
-    mensajePadre: 'Padre',
-    items: [
-      { mensaje: 'Foo' },
-      { mensaje: 'Bar' }
-    ]
-  }
-})
+        new Vue({
+            el: '#example-range'
+        });
   </script>
 </body>
 </html>
