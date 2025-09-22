@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Binding en Formularios</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+</head>
+<body>
+    <div class="ejemplo">
+        <h2 class="titulo">3. Checkbox - Simple y Múltiple</h2>
+        <p>Checkbox simple con valor booleano y múltiples checkboxes con array:</p>
+        
+        <div id="example-checkbox" class="demo">
+            <div class="form-group">
+                <h4>Checkbox simple:</h4>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="checkbox" v-model="checked">
+                    <label for="checkbox">Acepto los términos</label>
+                </div>
+                <div class="resultado">
+                    Checked: {{ checked }}
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <h4>Múltiples checkboxes:</h4>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="jack" value="Jack" v-model="checkedNames">
+                        <label for="jack">Jack</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="john" value="John" v-model="checkedNames">
+                        <label for="john">John</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="mike" value="Mike" v-model="checkedNames">
+                        <label for="mike">Mike</label>
+                    </div>
+                </div>
+                <div class="resultado">
+                    Nombres Checked: {{ checkedNames }}
+                </div>
+            </div>
+        </div>
+    </div>
+  <script>
+        new Vue({
+            el: '#example-checkbox',
+            data: {
+                checked: false,
+                checkedNames: ['Jack']
+            }
+        });
+  </script>
+</body>
+</html>
