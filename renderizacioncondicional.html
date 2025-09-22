@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Renderización Condicional</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+</head>
+<body>
+  <div id="app">
+    <button @click="awesome = !awesome">Alternar</button>
+<template v-if="loginType === 'username'">
+  <label>Nombre de Usuario</label>
+  <input placeholder="Ingrese su nombre de usuario">
+</template>
+<template v-else>
+  <label>Email</label>
+  <input placeholder="Ingrese su email">
+</template>
+  </div>
+
+  <script>
+    new Vue({
+      el: '#app',
+      data: {
+        awesome: true,
+        type: 'B'
+      }
+    })
+  </script>
+</body>
+</html>
