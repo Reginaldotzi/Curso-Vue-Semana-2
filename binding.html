@@ -5,50 +5,56 @@
   <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
 </head>
 <body>
-    <div class="ejemplo">
-        <h2 class="titulo">3. Checkbox - Simple y Múltiple</h2>
-        <p>Checkbox simple con valor booleano y múltiples checkboxes con array:</p>
+   <div class="ejemplo">
+        <h2 class="titulo">5. Select - Simple, Múltiple y Dinámico</h2>
+        <p>Diferentes tipos de selects con <code>v-model</code>:</p>
         
-        <div id="example-checkbox" class="demo">
+        <div id="example-select" class="demo">
             <div class="form-group">
-                <h4>Checkbox simple:</h4>
-                <div class="checkbox-item">
-                    <input type="checkbox" id="checkbox" v-model="checked">
-                    <label for="checkbox">Acepto los términos</label>
-                </div>
-                <div class="resultado">
-                    Checked: {{ checked }}
-                </div>
+                <h4>Select simple:</h4>
+                <select v-model="selected">
+                    <option disabled value="">Por favor selecciona uno</option>
+                    <option>A</option>
+                    <option>B</option>
+                    <option>C</option>
+                </select>
+                <div class="resultado">Seleccionado: {{ selected }}</div>
             </div>
             
             <div class="form-group">
-                <h4>Múltiples checkboxes:</h4>
-                <div class="checkbox-group">
-                    <div class="checkbox-item">
-                        <input type="checkbox" id="jack" value="Jack" v-model="checkedNames">
-                        <label for="jack">Jack</label>
-                    </div>
-                    <div class="checkbox-item">
-                        <input type="checkbox" id="john" value="John" v-model="checkedNames">
-                        <label for="john">John</label>
-                    </div>
-                    <div class="checkbox-item">
-                        <input type="checkbox" id="mike" value="Mike" v-model="checkedNames">
-                        <label for="mike">Mike</label>
-                    </div>
-                </div>
-                <div class="resultado">
-                    Nombres Checked: {{ checkedNames }}
-                </div>
+                <h4>Select múltiple (mantén Ctrl para seleccionar varios):</h4>
+                <select v-model="selectedMultiple" multiple style="height: 80px;">
+                    <option>A</option>
+                    <option>B</option>
+                    <option>C</option>
+                    <option>D</option>
+                </select>
+                <div class="resultado">Seleccionados: {{ selectedMultiple }}</div>
+            </div>
+            
+            <div class="form-group">
+                <h4>Select con opciones dinámicas:</h4>
+                <select v-model="selectedDynamic">
+                    <option v-for="option in options" :value="option.value" :key="option.value">
+                        {{ option.text }}
+                    </option>
+                </select>
+                <div class="resultado">Seleccionado: {{ selectedDynamic }}</div>
             </div>
         </div>
     </div>
   <script>
         new Vue({
-            el: '#example-checkbox',
+            el: '#example-select',
             data: {
-                checked: false,
-                checkedNames: ['Jack']
+                selected: '',
+                selectedMultiple: [],
+                selectedDynamic: 'A',
+                options: [
+                    { text: 'Uno', value: 'A' },
+                    { text: 'Dos', value: 'B' },
+                    { text: 'Tres', value: 'C' }
+                ]
             }
         });
   </script>
