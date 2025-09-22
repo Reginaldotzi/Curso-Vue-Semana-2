@@ -6,22 +6,34 @@
 </head>
 <body>
     <div class="ejemplo">
-        <h2 class="titulo">1. Escuchando Eventos con v-on</h2>
-        <p>Uso básico de <code>v-on:click</code> o <code>@click</code> para escuchar eventos:</p>
+        <h2 class="titulo">2. Manejadores de Eventos con Métodos</h2>
+        <p>Usando métodos para manejar lógica más compleja:</p>
         
-        <div id="example-1" class="demo">
-            <button v-on:click="counter += 1">Añadir 1</button>
-            <button @click="counter += 1">Añadir 1 (sintaxis corta)</button>
-            <div class="resultado">
-                El botón ha sido clickeado {{ counter }} veces.
+        <div id="example-2" class="demo">
+            <button @click="greet">Saludar</button>
+            <button @click="warn">Advertir</button>
+            <div class="resultado" v-if="message">
+                {{ message }}
             </div>
         </div>
     </div>
   <script>
         new Vue({
-            el: '#example-1',
+            el: '#example-2',
             data: {
-                counter: 0
+                name: 'Vue.js',
+                message: ''
+            },
+            methods: {
+                greet: function(event) {
+                    this.message = '¡Hola ' + this.name + '!';
+                    if (event) {
+                        console.log(event.target.tagName);
+                    }
+                },
+                warn: function() {
+                    this.message = '¡Cuidado! Este es un mensaje de advertencia.';
+                }
             }
         });
   </script>
