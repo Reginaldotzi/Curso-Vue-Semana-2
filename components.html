@@ -6,36 +6,60 @@
 </head>
 <body>
     <div class="ejemplo">
-        <h2 class="titulo">3. Pasando Datos con Props</h2>
-        <p>Usando props para pasar datos a componentes hijos:</p>
+        <h2 class="titulo">5. Eventos Personalizados - Comunicación Hijo a Padre</h2>
+        <p>Usando <code>$emit</code> para comunicar eventos del hijo al padre:</p>
         
-        <div id="example-3" class="demo">
-            <blog-post title="Mi viaje por Vue.js"></blog-post>
-            <blog-post title="Componentes en Vue"></blog-post>
-            <blog-post title="Props y eventos"></blog-post>
+        <div id="example-5" class="demo">
+            <div :style="{ fontSize: postFontSize + 'em' }">
+                <blog-post-with-event
+                    v-for="post in posts"
+                    :key="post.id"
+                    :post="post"
+                    @enlarge-text="postFontSize += 0.1"
+                    @reduce-text="onFontSizeChange">
+                </blog-post-with-event>
+            </div>
             
-            <h4>Props dinámicos con v-bind:</h4>
-            <blog-post 
-                v-for="post in posts" 
-                :key="post.id"
-                :title="post.title">
-            </blog-post>
+            <div class="resultado">
+                Tamaño de fuente actual: {{ postFontSize }}em
+                <button @click="postFontSize = 1">Reset tamaño</button>
+            </div>
         </div>
     </div>
   <script>
-        Vue.component('blog-post', {
-            props: ['title'],
-            template: '<h3 style="color: #42b883; margin: 10px 0;">{{ title }}</h3>'
+        Vue.component('blog-post-with-event', {
+            props: ['post'],
+            template: `
+                <div class="blog-post">
+                    <h3>{{ post.title }}</h3>
+                    <button @click="$emit('enlarge-text')">A+</button>
+                    <button @click="$emit('reduce-text', 0.1)">A-</button>
+                    <div class="blog-post-content">{{ post.content }}</div>
+                </div>
+            `
         });
 
         new Vue({
-            el: '#example-3',
+            el: '#example-5',
             data: {
+                postFontSize: 1,
                 posts: [
-                    { id: 1, title: 'Mi primer post' },
-                    { id: 2, title: 'Vue.js es genial' },
-                    { id: 3, title: 'Aprendiendo componentes' }
+                    {
+                        id: 1,
+                        title: 'Post con eventos',
+                        content: 'Este post tiene botones para cambiar el tamaño del texto.'
+                    },
+                    {
+                        id: 2,
+                        title: 'Otro post',
+                        content: 'Los eventos se propagan al componente padre.'
+                    }
                 ]
+            },
+            methods: {
+                onFontSizeChange: function (enlargeAmount) {
+                    this.postFontSize -= enlargeAmount;
+                }
             }
         });
   </script>
