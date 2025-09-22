@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manejo de Eventos</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+</head>
+<body>
+    <div class="ejemplo">
+        <h2 class="titulo">1. Escuchando Eventos con v-on</h2>
+        <p>Uso básico de <code>v-on:click</code> o <code>@click</code> para escuchar eventos:</p>
+        
+        <div id="example-1" class="demo">
+            <button v-on:click="counter += 1">Añadir 1</button>
+            <button @click="counter += 1">Añadir 1 (sintaxis corta)</button>
+            <div class="resultado">
+                El botón ha sido clickeado {{ counter }} veces.
+            </div>
+        </div>
+    </div>
+  <script>
+        new Vue({
+            el: '#example-1',
+            data: {
+                counter: 0
+            }
+        });
+  </script>
+</body>
+</html>
