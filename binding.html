@@ -5,56 +5,133 @@
   <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
 </head>
 <body>
-   <div class="ejemplo">
-        <h2 class="titulo">5. Select - Simple, Múltiple y Dinámico</h2>
-        <p>Diferentes tipos de selects con <code>v-model</code>:</p>
+    <div class="ejemplo">
+        <h2 class="titulo">Formulario Completo de Ejemplo</h2>
+        <p>Combinando todos los elementos de formulario:</p>
         
-        <div id="example-select" class="demo">
-            <div class="form-group">
-                <h4>Select simple:</h4>
-                <select v-model="selected">
-                    <option disabled value="">Por favor selecciona uno</option>
-                    <option>A</option>
-                    <option>B</option>
-                    <option>C</option>
-                </select>
-                <div class="resultado">Seleccionado: {{ selected }}</div>
-            </div>
+        <div id="example-complete" class="demo">
+            <form @submit.prevent="submitForm">
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input v-model.trim="form.name" type="text" placeholder="Tu nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input v-model.trim="form.email" type="email" placeholder="tu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Edad:</label>
+                    <input v-model.number="form.age" type="number" min="18" max="100">
+                </div>
+                
+                <div class="form-group">
+                    <label>Género:</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="male" value="Masculino" v-model="form.gender">
+                            <label for="male">Masculino</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="female" value="Femenino" v-model="form.gender">
+                            <label for="female">Femenino</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="other" value="Otro" v-model="form.gender">
+                            <label for="other">Otro</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>País:</label>
+                    <select v-model="form.country">
+                        <option value="">Selecciona un país</option>
+                        <option value="mx">México</option>
+                        <option value="es">España</option>
+                        <option value="ar">Argentina</option>
+                        <option value="co">Colombia</option>
+                        <option value="gt">Guatemala</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Intereses:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="tech" value="Tecnología" v-model="form.interests">
+                            <label for="tech">Tecnología</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="sports" value="Deportes" v-model="form.interests">
+                            <label for="sports">Deportes</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="music" value="Música" v-model="form.interests">
+                            <label for="music">Música</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="travel" value="Viajes" v-model="form.interests">
+                            <label for="travel">Viajes</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Comentarios:</label><br>
+                    <textarea v-model.trim="form.comments" placeholder="Cuéntanos algo sobre ti..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="terms" v-model="form.acceptTerms" required>
+                        <label for="terms">Acepto los términos y condiciones</label>
+                    </div>
+                </div>
+                
+                <button type="submit" :disabled="!form.acceptTerms">Enviar Formulario</button>
+                <button type="button" @click="resetForm">Limpiar</button>
+            </form>
             
-            <div class="form-group">
-                <h4>Select múltiple (mantén Ctrl para seleccionar varios):</h4>
-                <select v-model="selectedMultiple" multiple style="height: 80px;">
-                    <option>A</option>
-                    <option>B</option>
-                    <option>C</option>
-                    <option>D</option>
-                </select>
-                <div class="resultado">Seleccionados: {{ selectedMultiple }}</div>
-            </div>
-            
-            <div class="form-group">
-                <h4>Select con opciones dinámicas:</h4>
-                <select v-model="selectedDynamic">
-                    <option v-for="option in options" :value="option.value" :key="option.value">
-                        {{ option.text }}
-                    </option>
-                </select>
-                <div class="resultado">Seleccionado: {{ selectedDynamic }}</div>
+            <div class="json-display">
+                <strong>Datos del formulario:</strong>
+                {{ JSON.stringify(form, null, 2) }}
             </div>
         </div>
     </div>
+
   <script>
         new Vue({
-            el: '#example-select',
+            el: '#example-complete',
             data: {
-                selected: '',
-                selectedMultiple: [],
-                selectedDynamic: 'A',
-                options: [
-                    { text: 'Uno', value: 'A' },
-                    { text: 'Dos', value: 'B' },
-                    { text: 'Tres', value: 'C' }
-                ]
+                form: {
+                    name: '',
+                    email: '',
+                    age: null,
+                    gender: '',
+                    country: '',
+                    interests: [],
+                    comments: '',
+                    acceptTerms: false
+                }
+            },
+            methods: {
+                submitForm: function() {
+                    alert('Formulario enviado!\n\n' + JSON.stringify(this.form, null, 2));
+                },
+                resetForm: function() {
+                    this.form = {
+                        name: '',
+                        email: '',
+                        age: null,
+                        gender: '',
+                        country: '',
+                        interests: [],
+                        comments: '',
+                        acceptTerms: false
+                    };
+                }
             }
         });
   </script>
