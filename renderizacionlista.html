@@ -5,19 +5,61 @@
   <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
 </head>
     <div class="ejemplo">
-        <h2 class="titulo">4. v-for con un rango</h2>
-        <p>Usando <code>v-for="n in 10"</code> para repetir elementos:</p>
+        <h2 class="titulo">6. Métodos de mutación de array</h2>
+        <p>Probando los métodos que activan actualizaciones de vista:</p>
         
-        <div id="example-range" class="demo">
+        <div id="mutation-example" class="demo">
+            <ul>
+                <li v-for="item in items" :key="item.id">{{ item.mensaje }}</li>
+            </ul>
             <div>
-                <span v-for="n in 10" :key="n">{{ n }}</span>
+                <button @click="push">Push</button>
+                <button @click="pop">Pop</button>
+                <button @click="shift">Shift</button>
+                <button @click="unshift">Unshift</button>
+                <button @click="splice">Splice</button>
+                <button @click="sort">Sort</button>
+                <button @click="reverse">Reverse</button>
             </div>
         </div>
     </div>
   <script>
         new Vue({
-            el: '#example-range'
+            el: '#mutation-example',
+            data: {
+                items: [
+                    { id: 1, mensaje: 'Foo' },
+                    { id: 2, mensaje: 'Bar' }
+                ]
+            },
+            methods: {
+                push: function() {
+                    var newId = this.items.length + 1;
+                    this.items.push({ id: newId, mensaje: 'Nuevo ' + newId });
+                },
+                pop: function() {
+                    this.items.pop();
+                },
+                shift: function() {
+                    this.items.shift();
+                },
+                unshift: function() {
+                    this.items.unshift({ id: 0, mensaje: 'Primero' });
+                },
+                splice: function() {
+                    this.items.splice(1, 1, { id: 99, mensaje: 'Reemplazado' });
+                },
+                sort: function() {
+                    this.items.sort(function(a, b) {
+                        return a.mensaje.localeCompare(b.mensaje);
+                    });
+                },
+                reverse: function() {
+                    this.items.reverse();
+                }
+            }
         });
+
   </script>
 </body>
 </html>
