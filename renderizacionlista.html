@@ -6,22 +6,23 @@
 </head>
 <body>
   <div id="app">
-    <ul id="example-1">
-      <li v-for="(item, index) in items" :key="item.message">
-        {{ index }} - {{ item.message }}
-      </li>
-    </ul>
+      <ul id="example-2">
+  <li v-for="(item, index) in items">
+     {{ MensajePadre }} - {{ index }} - {{ item.mensaje }}
+  </li>
+</ul>
   </div>
   <script>
-    new Vue({
-      el: '#app',
-      data: {
-        items: [
-          { message: 'Foo' },
-          { message: 'Bar' }
-        ]
-      }
-    })
+      new Vue({
+  el: '#example-2',
+  data: {
+    mensajePadre: 'Padre',
+    items: [
+      { mensaje: 'Foo' },
+      { mensaje: 'Bar' }
+    ]
+  }
+})
   </script>
 </body>
 </html>
