@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Componentes Básicos</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+</head>
+<body>
+    <div class="ejemplo">
+        <h2 class="titulo">1. Ejemplo Base de Componente</h2>
+        <p>Definición y uso básico de un componente reutilizable:</p>
+        
+        <div id="example-1" class="demo">
+            <button-counter></button-counter>
+            <button-counter></button-counter>
+            <button-counter></button-counter>
+            <div class="resultado">
+                Cada botón mantiene su propio contador independiente
+            </div>
+        </div>
+    </div>
+  <script>
+        Vue.component('button-counter', {
+            data: function () {
+                return {
+                    count: 0
+                }
+            },
+            template: '<button @click="count++">Has hecho clic {{ count }} veces</button>'
+        });
+
+        new Vue({ el: '#example-1' });
+  </script>
+</body>
+</html>
