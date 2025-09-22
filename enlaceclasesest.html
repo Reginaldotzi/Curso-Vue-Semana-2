@@ -9,22 +9,31 @@
   </style>
 </head>
 <body>
-<div v-bind:class="classObject"></div>
+  <div id="app">
+    <div v-bind:class="{ active: isActive, 'text-danger': hasError }">
+      Texto con clases dinámicas
+    </div>
+    <div v-bind:style="{ color: activeColor, fontSize: fontSize + 'px' }">
+      Texto con estilos dinámicos
+    </div>
+    <button @click="toggleClasses">Alternar Clases</button>
+  </div>
+
   <script>
     new Vue({
       el: '#app',
-       data: {
+      data: {
         isActive: true,
-        hasError: false
-         },
-         computed: {
-  classObject: function () {
-    return {
-      active: this.isActive && !this.error,
-      'text-danger': this.error && this.error.type === 'fatal'
+        hasError: false,
+        activeColor: 'blue',
+        fontSize: 20
+      },
+      methods: {
+        toggleClasses() {
+          this.isActive = !this.isActive;
+          this.hasError = !this.hasError;
+        }
       }
-     }
-    }
     })
   </script>
 </body>
