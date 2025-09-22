@@ -6,29 +6,38 @@
 </head>
 <body>
     <div class="ejemplo">
-        <h2 class="titulo">1. Ejemplo Base de Componente</h2>
-        <p>Definición y uso básico de un componente reutilizable:</p>
+        <h2 class="titulo">3. Pasando Datos con Props</h2>
+        <p>Usando props para pasar datos a componentes hijos:</p>
         
-        <div id="example-1" class="demo">
-            <button-counter></button-counter>
-            <button-counter></button-counter>
-            <button-counter></button-counter>
-            <div class="resultado">
-                Cada botón mantiene su propio contador independiente
-            </div>
+        <div id="example-3" class="demo">
+            <blog-post title="Mi viaje por Vue.js"></blog-post>
+            <blog-post title="Componentes en Vue"></blog-post>
+            <blog-post title="Props y eventos"></blog-post>
+            
+            <h4>Props dinámicos con v-bind:</h4>
+            <blog-post 
+                v-for="post in posts" 
+                :key="post.id"
+                :title="post.title">
+            </blog-post>
         </div>
     </div>
   <script>
-        Vue.component('button-counter', {
-            data: function () {
-                return {
-                    count: 0
-                }
-            },
-            template: '<button @click="count++">Has hecho clic {{ count }} veces</button>'
+        Vue.component('blog-post', {
+            props: ['title'],
+            template: '<h3 style="color: #42b883; margin: 10px 0;">{{ title }}</h3>'
         });
 
-        new Vue({ el: '#example-1' });
+        new Vue({
+            el: '#example-3',
+            data: {
+                posts: [
+                    { id: 1, title: 'Mi primer post' },
+                    { id: 2, title: 'Vue.js es genial' },
+                    { id: 3, title: 'Aprendiendo componentes' }
+                ]
+            }
+        });
   </script>
 </body>
 </html>
