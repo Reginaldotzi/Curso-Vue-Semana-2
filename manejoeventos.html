@@ -6,63 +6,39 @@
 </head>
 <body>
      <div class="ejemplo">
-        <h2 class="titulo">6. Teclas Modificadoras del Sistema</h2>
-        <p>Usando <code>.ctrl</code>, <code>.alt</code>, <code>.shift</code>, <code>.meta</code>:</p>
+        <h2 class="titulo">7. Modificadores de Botones del Ratón</h2>
+        <p>Escuchando botones específicos del ratón:</p>
         
-        <div id="example-6" class="demo">
-            <div>
-                <button @click.ctrl="onCtrlClick">Ctrl + Click</button>
-                <button @click.alt="onAltClick">Alt + Click</button>
-                <button @click.shift="onShiftClick">Shift + Click</button>
-                <button @click.meta="onMetaClick">Meta + Click</button>
-            </div>
-            
-            <div style="margin: 10px 0;">
-                <input @keyup.ctrl.enter="onCtrlEnter" placeholder="Ctrl + Enter...">
-                <input @keyup.alt.space="onAltSpace" placeholder="Alt + Space...">
-            </div>
-            
-            <div>
-                <label>Solo Ctrl (modificador .exact):</label>
-                <button @click.ctrl.exact="onExactCtrl">Solo Ctrl + Click</button>
-                <button @click.exact="onExactClick">Solo Click (sin modificadores)</button>
+        <div id="example-7" class="demo">
+            <div class="event-demo" 
+                 @click.left="onLeftClick" 
+                 @click.right.prevent="onRightClick" 
+                 @click.middle="onMiddleClick"
+                 style="height: 120px;">
+                Haz click con diferentes botones del ratón
+                <br><small>(Click izquierdo, derecho, o rueda del medio)</small>
             </div>
             
             <div class="resultado">
-                Último modificador: {{ lastModifier }}
+                Último click: {{ lastMouseButton }}
             </div>
         </div>
     </div>
   <script>
-        new Vue({
-            el: '#example-6',
+           new Vue({
+            el: '#example-7',
             data: {
-                lastModifier: ''
+                lastMouseButton: ''
             },
             methods: {
-                onCtrlClick: function() {
-                    this.lastModifier = 'Ctrl + Click';
+                onLeftClick: function() {
+                    this.lastMouseButton = 'Click izquierdo';
                 },
-                onAltClick: function() {
-                    this.lastModifier = 'Alt + Click';
+                onRightClick: function() {
+                    this.lastMouseButton = 'Click derecho';
                 },
-                onShiftClick: function() {
-                    this.lastModifier = 'Shift + Click';
-                },
-                onMetaClick: function() {
-                    this.lastModifier = 'Meta + Click';
-                },
-                onCtrlEnter: function() {
-                    this.lastModifier = 'Ctrl + Enter';
-                },
-                onAltSpace: function() {
-                    this.lastModifier = 'Alt + Space';
-                },
-                onExactCtrl: function() {
-                    this.lastModifier = 'Solo Ctrl + Click';
-                },
-                onExactClick: function() {
-                    this.lastModifier = 'Solo Click (sin modificadores)';
+                onMiddleClick: function() {
+                    this.lastMouseButton = 'Click con rueda del medio';
                 }
             }
         });
