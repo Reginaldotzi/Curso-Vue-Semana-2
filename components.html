@@ -5,60 +5,64 @@
   <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
 </head>
 <body>
-    <div class="ejemplo">
-        <h2 class="titulo">5. Eventos Personalizados - Comunicación Hijo a Padre</h2>
-        <p>Usando <code>$emit</code> para comunicar eventos del hijo al padre:</p>
+   <div class="ejemplo">
+        <h2 class="titulo"> Componentes Dinámicos</h2>
+        <p>Cambiando dinámicamente entre componentes usando <code>&lt;component :is="..."&gt;</code>:</p>
         
-        <div id="example-5" class="demo">
-            <div :style="{ fontSize: postFontSize + 'em' }">
-                <blog-post-with-event
-                    v-for="post in posts"
-                    :key="post.id"
-                    :post="post"
-                    @enlarge-text="postFontSize += 0.1"
-                    @reduce-text="onFontSizeChange">
-                </blog-post-with-event>
+        <div id="example-8" class="demo">
+            <div>
+                <button 
+                    v-for="tab in tabs" 
+                    :key="tab"
+                    :class="['tab-button', { active: currentTab === tab }]"
+                    @click="currentTab = tab">
+                    {{ tab }}
+                </button>
             </div>
             
-            <div class="resultado">
-                Tamaño de fuente actual: {{ postFontSize }}em
-                <button @click="postFontSize = 1">Reset tamaño</button>
+            <div class="tab-content">
+                <component :is="currentTabComponent"></component>
             </div>
         </div>
     </div>
   <script>
-        Vue.component('blog-post-with-event', {
-            props: ['post'],
+         Vue.component('tab-home', {
             template: `
-                <div class="blog-post">
-                    <h3>{{ post.title }}</h3>
-                    <button @click="$emit('enlarge-text')">A+</button>
-                    <button @click="$emit('reduce-text', 0.1)">A-</button>
-                    <div class="blog-post-content">{{ post.content }}</div>
+                <div>
+                    <h3>Inicio</h3>
+                    <p>Bienvenido a la página de inicio. Aquí puedes encontrar información general sobre nuestra aplicación.</p>
+                </div>
+            `
+        });
+
+        Vue.component('tab-about', {
+            template: `
+                <div>
+                    <h3>Acerca de</h3>
+                    <p>Esta es una demostración de componentes dinámicos en Vue.js 2. Los componentes cambian según la selección.</p>
+                </div>
+            `
+        });
+
+        Vue.component('tab-contact', {
+            template: `
+                <div>
+                    <h3>Contacto</h3>
+                    <p>Email: ejemplo@vue.js</p>
+                    <p>Teléfono: (555) 123-4567</p>
                 </div>
             `
         });
 
         new Vue({
-            el: '#example-5',
+            el: '#example-8',
             data: {
-                postFontSize: 1,
-                posts: [
-                    {
-                        id: 1,
-                        title: 'Post con eventos',
-                        content: 'Este post tiene botones para cambiar el tamaño del texto.'
-                    },
-                    {
-                        id: 2,
-                        title: 'Otro post',
-                        content: 'Los eventos se propagan al componente padre.'
-                    }
-                ]
+                currentTab: 'Inicio',
+                tabs: ['Inicio', 'Acerca de', 'Contacto']
             },
-            methods: {
-                onFontSizeChange: function (enlargeAmount) {
-                    this.postFontSize -= enlargeAmount;
+            computed: {
+                currentTabComponent: function () {
+                    return 'tab-' + this.currentTab.toLowerCase().replace(' ', '-');
                 }
             }
         });
