@@ -7,14 +7,13 @@
 <body>
   <div id="app">
     <button @click="awesome = !awesome">Alternar</button>
-<template v-if="loginType === 'username'">
-  <label>Nombre de Usuario</label>
-  <input placeholder="Ingrese su nombre de usuario">
-</template>
-<template v-else>
-  <label>Email</label>
-  <input placeholder="Ingrese su email">
-</template>
+    <h1 v-if="awesome">¡Vue es increíble!</h1>
+    <h1 v-else>Oh no 😢</h1>
+
+    <div v-if="type === 'A'">A</div>
+    <div v-else-if="type === 'B'">B</div>
+    <div v-else-if="type === 'C'">C</div>
+    <div v-else>No es A, B o C</div>
   </div>
 
   <script>
