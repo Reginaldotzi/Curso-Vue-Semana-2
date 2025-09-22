@@ -5,40 +5,69 @@
   <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
 </head>
 <body>
-     <div class="ejemplo">
-        <h2 class="titulo">7. Modificadores de Botones del Ratón</h2>
-        <p>Escuchando botones específicos del ratón:</p>
+    <div class="ejemplo">
+        <h2 class="titulo">8. Eventos de Formulario</h2>
+        <p>Manejando eventos de formularios:</p>
         
-        <div id="example-7" class="demo">
-            <div class="event-demo" 
-                 @click.left="onLeftClick" 
-                 @click.right.prevent="onRightClick" 
-                 @click.middle="onMiddleClick"
-                 style="height: 120px;">
-                Haz click con diferentes botones del ratón
-                <br><small>(Click izquierdo, derecho, o rueda del medio)</small>
-            </div>
+        <div id="example" class="demo">
+            <form @submit.prevent="handleSubmit">
+                <div>
+                    <input type="text" v-model="form.name" @input="onInput" placeholder="Nombre">
+                </div>
+                <div>
+                    <textarea v-model="form.message" @focus="onFocus" @blur="onBlur" placeholder="Mensaje"></textarea>
+                </div>
+                <div>
+                    <select v-model="form.category" @change="onChange">
+                        <option value="">Selecciona categoría</option>
+                        <option value="general">General</option>
+                        <option value="soporte">Soporte</option>
+                        <option value="ventas">Ventas</option>
+                    </select>
+                </div>
+                <button type="submit">Enviar Formulario</button>
+                <button type="button" @click="resetForm">Reset</button>
+            </form>
             
             <div class="resultado">
-                Último click: {{ lastMouseButton }}
+                <div>Estado del foco: {{ focusState }}</div>
+                <div>Datos del formulario: {{ JSON.stringify(form, null, 2) }}</div>
             </div>
         </div>
     </div>
   <script>
-           new Vue({
-            el: '#example-7',
+        new Vue({
+            el: '#example',
             data: {
-                lastMouseButton: ''
+                form: {
+                    name: '',
+                    message: '',
+                    category: ''
+                },
+                focusState: 'Sin foco'
             },
             methods: {
-                onLeftClick: function() {
-                    this.lastMouseButton = 'Click izquierdo';
+                handleSubmit: function() {
+                    alert('Formulario enviado: ' + JSON.stringify(this.form));
                 },
-                onRightClick: function() {
-                    this.lastMouseButton = 'Click derecho';
+                resetForm: function() {
+                    this.form = {
+                        name: '',
+                        message: '',
+                        category: ''
+                    };
                 },
-                onMiddleClick: function() {
-                    this.lastMouseButton = 'Click con rueda del medio';
+                onInput: function() {
+                    console.log('Input cambiado:', this.form.name);
+                },
+                onFocus: function() {
+                    this.focusState = 'Textarea enfocado';
+                },
+                onBlur: function() {
+                    this.focusState = 'Textarea sin foco';
+                },
+                onChange: function() {
+                    console.log('Categoría cambiada:', this.form.category);
                 }
             }
         });
