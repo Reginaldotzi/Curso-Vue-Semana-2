@@ -5,61 +5,29 @@
   <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
 </head>
     <div class="ejemplo">
-        <h2 class="titulo">6. Métodos de mutación de array</h2>
-        <p>Probando los métodos que activan actualizaciones de vista:</p>
+        <h2 class="titulo">7. Resultados filtrados con computed</h2>
+        <p>Mostrando arrays filtrados sin mutar los datos originales:</p>
         
-        <div id="mutation-example" class="demo">
-            <ul>
-                <li v-for="item in items" :key="item.id">{{ item.mensaje }}</li>
-            </ul>
-            <div>
-                <button @click="push">Push</button>
-                <button @click="pop">Pop</button>
-                <button @click="shift">Shift</button>
-                <button @click="unshift">Unshift</button>
-                <button @click="splice">Splice</button>
-                <button @click="sort">Sort</button>
-                <button @click="reverse">Reverse</button>
-            </div>
+        <div id="filter-example" class="demo">
+            <h4>Números originales: {{ numeros }}</h4>
+            <h4>Solo números pares:</h4>
+            <li v-for="n in numerosImpares" :key="n">{{ n }}</li>
         </div>
     </div>
   <script>
-        new Vue({
-            el: '#mutation-example',
+      new Vue({
+            el: '#filter-example',
             data: {
-                items: [
-                    { id: 1, mensaje: 'Foo' },
-                    { id: 2, mensaje: 'Bar' }
-                ]
+                numeros: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
             },
-            methods: {
-                push: function() {
-                    var newId = this.items.length + 1;
-                    this.items.push({ id: newId, mensaje: 'Nuevo ' + newId });
-                },
-                pop: function() {
-                    this.items.pop();
-                },
-                shift: function() {
-                    this.items.shift();
-                },
-                unshift: function() {
-                    this.items.unshift({ id: 0, mensaje: 'Primero' });
-                },
-                splice: function() {
-                    this.items.splice(1, 1, { id: 99, mensaje: 'Reemplazado' });
-                },
-                sort: function() {
-                    this.items.sort(function(a, b) {
-                        return a.mensaje.localeCompare(b.mensaje);
+            computed: {
+                numerosImpares: function() {
+                    return this.numeros.filter(function(numero) {
+                        return numero % 2 === 0;
                     });
-                },
-                reverse: function() {
-                    this.items.reverse();
                 }
             }
         });
-
   </script>
 </body>
 </html>
