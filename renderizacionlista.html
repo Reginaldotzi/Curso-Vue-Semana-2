@@ -5,27 +5,34 @@
   <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
 </head>
     <div class="ejemplo">
-        <h2 class="titulo">7. Resultados filtrados con computed</h2>
-        <p>Mostrando arrays filtrados sin mutar los datos originales:</p>
+        <h2 class="titulo">8. v-for con v-if</h2>
+        <p>Renderizando condicionalmente elementos de una lista:</p>
         
-        <div id="filter-example" class="demo">
-            <h4>Números originales: {{ numeros }}</h4>
-            <h4>Solo números pares:</h4>
-            <li v-for="n in numerosImpares" :key="n">{{ n }}</li>
+        <div id="conditional-example" class="demo">
+            <h4>Todos los TODOs:</h4>
+            <ul>
+                <li v-for="todo in todos" :key="todo.id">
+                    {{ todo.text }} - {{ todo.isComplete ? 'Completo' : 'Pendiente' }}
+                </li>
+            </ul>
+            
+            <h4>Solo TODOs incompletos:</h4>
+            <ul>
+                <li v-for="todo in todos" v-if="!todo.isComplete" :key="todo.id">
+                    {{ todo.text }}
+                </li>
+            </ul>
         </div>
     </div>
   <script>
-      new Vue({
-            el: '#filter-example',
+        new Vue({
+            el: '#conditional-example',
             data: {
-                numeros: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-            },
-            computed: {
-                numerosImpares: function() {
-                    return this.numeros.filter(function(numero) {
-                        return numero % 2 === 0;
-                    });
-                }
+                todos: [
+                    { id: 1, text: 'Aprender Vue', isComplete: true },
+                    { id: 2, text: 'Crear una app', isComplete: false },
+                    { id: 3, text: 'Desplegar en producción', isComplete: false }
+                ]
             }
         });
   </script>
